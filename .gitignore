@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node (if tooling is added later)
+node_modules/
+npm-debug.log*
+
+# Secrets & local config — never commit API keys
+.env
+.env.*
+*.local

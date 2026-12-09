@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上财校园问答助手 · 校园问答智能体开发大赛参赛作品</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 滚动进度条 -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- 顶部导航 -->
+  <header class="nav">
+    <div class="nav-inner">
+      <span class="logo">🎓 上财校园问答助手</span>
+      <span class="nav-tag">校园问答智能体开发大赛 · 参赛作品</span>
+    </div>
+  </header>
+
+  <!-- Hero：多层视差 + 吉祥物动效 -->
+  <section class="hero">
+    <div class="parallax-layer layer-far" data-parallax="0.08"></div>
+    <div class="parallax-layer layer-grid" data-parallax="0.12"></div>
+    <div class="parallax-layer layer-blob blob1" data-parallax="0.22"></div>
+    <div class="parallax-layer layer-blob blob2" data-parallax="0.42"></div>
+    <div class="parallax-layer layer-blob blob3" data-parallax="0.32"></div>
+
+    <!-- 吉祥物：上财鹰站立版 -->
+    <div class="parallax-layer mascot-wrap eagle-standing" data-parallax="0.28">
+      <div class="mascot-float">
+        <div class="mascot-tilt">
+          <div class="mascot-backdrop"></div>
+          <img src="assets/eagle-standing.png" alt="上财鹰" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 吉祥物：上财鹰飞翔版 -->
+    <div class="parallax-layer mascot-wrap eagle-flying" data-parallax="0.55">
+      <div class="mascot-float fly">
+        <div class="mascot-tilt">
+          <div class="mascot-backdrop"></div>
+          <img src="assets/eagle-flying.png" alt="上财鹰飞翔" />
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content" data-parallax="-0.06">
+      <div class="hero-badge">SUFE · SCAI</div>
+      <h1>校园信息，一问即答</h1>
+      <p class="subtitle">
+        面向上财同学的 AI 问答助手 —— 评奖评优、奖助学金、推免升学、实习就业、学工事务，<br />
+        答案均附官方来源，可追溯、不瞎编。
+      </p>
+      <div class="hero-actions">
+        <a href="#chat-card" class="btn-primary">立即体验 ↓</a>
+        <span class="hero-meta">零成本 · 零依赖 · 双击即开</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>向下滚动探索</span>
+      <div class="mouse">
+        <div class="wheel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特色功能 -->
+  <section class="section features">
+    <div class="section-inner reveal">
+      <h2 class="section-title">为什么用<span class="accent">它</span>？</h2>
+      <p class="section-sub">专为“查政策”场景设计，答案快、准、有出处。</p>
+      <div class="feature-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-1">⚡</div>
+          <h3>秒级响应</h3>
+          <p>输入问题立即检索知识库，无需等待，无需联网也能用。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-2">📎</div>
+          <h3>来源可追溯</h3>
+          <p>每条回答都标注官方文件、官网链接与备注，评委同学都能核对。</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-3">🎒</div>
+          <h3>覆盖校园高频问题</h3>
+          <p>聚焦评奖评优、奖助学金、推免升学、实习就业、学工事务五大板块。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用步骤 -->
+  <section class="section steps">
+    <div class="section-inner reveal">
+      <h2 class="section-title">三步搞定</h2>
+      <div class="step-row">
+        <div class="step-card reveal">
+          <div class="step-num">1</div>
+          <h4>选择或直接输入</h4>
+          <p>点击下方分类标签，或直接输入你关心的问题。</p>
+        </div>
+        <div class="step-arrow reveal">→</div>
+        <div class="step-card reveal">
+          <div class="step-num">2</div>
+          <h4>即时获得答案</h4>
+          <p>智能体检索官方资料，生成准确、简洁的回答。</p>
+        </div>
+        <div class="step-arrow reveal">→</div>
+        <div class="step-card reveal">
+          <div class="step-num">3</div>
+          <h4>查看来源</h4>
+          <p>每个答案下方都有来源卡片，点击可直达官方页面。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主题分类 -->
+  <section class="section category-showcase">
+    <div class="section-inner reveal">
+      <h2 class="section-title">能问什么？</h2>
+      <div class="category-grid" id="category-grid">
+        <!-- 由 JS 动态填入，与知识库同步 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 问答主区 -->
+  <main class="main" id="chat-card">
+    <div class="chat-card reveal">
+      <div class="chat-head">
+        <span class="dot"></span>
+        <span>对话中 · 知识库基于上财 / 计院官方资料</span>
+      </div>
+      <div id="chat" class="chat"></div>
+      <div class="chips" id="chips"></div>
+      <div class="input-row">
+        <input id="input" type="text" placeholder="例如：人民奖学金多少钱？计院推免要什么条件？" autocomplete="off" />
+        <button id="send">发送</button>
+      </div>
+    </div>
+
+    <!-- 吉祥物引导带 -->
+    <section class="mascot-banner reveal">
+      <div class="polaroid">
+        <div class="mascot-tilt">
+          <img src="assets/sufe-cat.png" alt="苏菲猫" />
+        </div>
+        <span class="polaroid-caption">苏菲猫</span>
+      </div>
+      <div class="mascot-bubbles">
+        <div class="bubble-card">
+          <strong>🦅 上财鹰说：</strong>
+          <p>“政策更新别慌，我的翅膀会带着官方来源飞到你面前。”</p>
+        </div>
+        <div class="bubble-card cat">
+          <strong>🐱 苏菲猫说：</strong>
+          <p>“不会申请奖学金？问我呀，答案里连时间节点都写好了～”</p>
+        </div>
+      </div>
+      <div class="eagle-mini">
+        <div class="mascot-tilt">
+          <div class="mascot-backdrop"></div>
+          <img src="assets/eagle-flying.png" alt="上财鹰" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 高级：可选大模型接入（默认关闭，零成本参赛） -->
+    <div class="llm reveal">
+      <button id="llm-toggle" class="llm-toggle">⚙️ 高级：接入大模型（可选，默认关闭）</button>
+      <div id="llm-panel" class="llm-panel">
+        <form id="llm-form">
+          <label>Base URL（OpenAI 兼容）<input id="llm-base" type="text" placeholder="https://api.example.com/v1" /></label>
+          <label>API Key<input id="llm-key" type="text" placeholder="sk-..." /></label>
+          <label>模型名<input id="llm-model" type="text" placeholder="gpt-3.5-turbo" /></label>
+          <button type="submit">启用增强</button>
+        </form>
+        <p id="llm-status" class="hint"></p>
+        <p class="hint">
+          说明：默认是<b>纯检索模式</b>，零依赖、零费用即可参赛。开启后仅用你填入的资料做补充生成，
+          Key 只在本地浏览器使用，请勿在公共设备填写；也可改用腾讯元器 / Coze 等免费平台托管，无需自写代码。
+        </p>
+      </div>
+    </div>
+
+    <p class="footer-note reveal">
+      本作品为「校园问答智能体开发大赛」参赛原型，知识库整理自上财 / 计院官方公开发布资料，政策年度以最新官方发布为准。
+    </p>
+  </main>
+
+  <script src="kb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
